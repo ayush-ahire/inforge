@@ -1,5 +1,6 @@
 "use client";
 
+import { Suspense } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useMutation } from "@tanstack/react-query";
@@ -22,7 +23,7 @@ const loginSchema = z.object({
 
 type LoginValues = z.infer<typeof loginSchema>;
 
-export default function LoginPage() {
+function LoginContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const setAuth = useAuthStore((state) => state.setAuth);
@@ -134,5 +135,19 @@ export default function LoginPage() {
 
       {ToastElement}
     </main>
+  );
+}
+
+export default function LoginPage() {
+  return (
+    <Suspense fallback={
+      <main className="flex min-h-screen items-center justify-center px-6 py-12 bg-zinc-950">
+        <div className="animate-pulse text-purple-400 font-mono text-sm uppercase tracking-widest">
+          Initializing Access Protocol...
+        </div>
+      </main>
+    }>
+      <LoginContent />
+    </Suspense>
   );
 }
